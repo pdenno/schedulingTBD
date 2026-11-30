@@ -84,7 +84,7 @@
           {:val false,
            :comment
            (str "cyclical? refers to whether or not they seek a system that creates schedules that can be repeated in a pattern.\n"
-                "For example, if the made the same collection of products in the same order each week, cylical? would be true.")}}})
+                "For example, if the made the same collection of products in the same order each week, cyclical? would be true.")}}})
 
 ;;; See if it compiles.
 (when-not (s/valid? :scheduling-problem-type/EADS-message scheduling-problem-type)

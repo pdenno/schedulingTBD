@@ -25,7 +25,7 @@
 (def preferred-llms
   "The outer map keys are llm-provider values, The values of inner map keys (:gpt :analysis, :planning, etc.) are the models we use."
   {:openai {:gpt         "gpt-4o-2024-11-20" ; "gpt-4o-2024-08-06"
-            :analysis    "o1-preview"
+            :analysis    "o3"
             :mini        "o3-mini-2025-01-31"}
    :meta   {:gpt         "Llama-4-Maverick-17B-128E-Instruct-FP8"}
    :azure  {:gpt         "mygpt-4"}}) ; "mygpt-4o" "mygpt4-32k"
@@ -100,7 +100,7 @@
   []
   (->> (openai/list-models (api-credentials :azure)) :data (sort-by :created) reverse))
 
-(defn select-llm-models-openai
+(defn select-llm-models-openai!
   "Referencing sutil/preferred-llms, pick out one model for each of what we are calling 'model-class'."
   []
   (let [models (list-openai-models)]
@@ -120,13 +120,13 @@
       (when (not= mod (-> preferred-llms :openai k))
         (log! :warn (str "Preferred model for" k "was not available. Chose " mod))))))
 
-(defn select-llm-models-azure
+(defn select-llm-models-azure!
   "Since in Azure you have to create the model, this is just hard-coded."
   []
   (swap! llms-used #(assoc % :azure {:gpt-3.5 "mygpt-35" :gpt "mygpt-4"})))
 
 ;;; ToDo: I need to review the rationale for this vs. llm/preferred-llms.
-(defn select-llm-models-meta
+(defn select-llm-models-meta!
   "Since in Azure you have to create the model, this is just hard-coded."
   []
   (swap! llms-used #(assoc % :meta {:gpt "Llama-4-Maverick-17B-128E-Instruct-FP8"})))
@@ -134,9 +134,9 @@
 (defn select-llm-models!
   "Set the open-ai-models atom to models in each class"
   []
-  (select-llm-models-openai)
-  (select-llm-models-azure)
-  (select-llm-models-meta))
+  (select-llm-models-openai!)
+  (select-llm-models-azure!)
+  (select-llm-models-meta!))
 
 ;;;------------------------------------- assistants and threads  -------------------------------------------
 (s/def ::name string?)
