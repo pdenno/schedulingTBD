@@ -17,7 +17,7 @@
     },
     "cyclical?" : {
       "val" : false,
-      "comment" : "cyclical? refers to whether or not they seek a system that creates schedules that can be repeated in a pattern.\nFor example, if the made the same collection of products in the same order each week, cylical? would be true."
+      "comment" : "cyclical? refers to whether or not they seek a system that creates schedules that can be repeated in a pattern.\nFor example, if the made the same collection of products in the same order each week, cyclical? would be true."
     }
   }
 }

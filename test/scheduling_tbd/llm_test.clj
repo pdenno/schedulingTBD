@@ -16,7 +16,7 @@
                   json/read-value
                   (update-keys str/lower-case)
                   (update-keys keyword)
-                  (update-vals #(if (empty? %) false %)))]
+                   (update-vals #(if (empty? %) false %)))]
       (reset! diag res)
       (is (= (-> res keys set) #{:answers-the-question? :raises-a-question? :wants-a-break?}))
       (is (-> res :answers-the-question? string?))
@@ -47,3 +47,16 @@
                     {:role "Simon"    :content "You still aren't getting it."}
                     {:role "Peter"    :content "..."}]
                    :llm-provider :real-world)))
+
+
+(defn llm-query
+  [model-provider text]
+  (llm/query-llm
+   [{:role "system" :content "You are a helpful assistant."}
+    {:role "user"   :content text}]
+   :llm-provider model-provider))
+
+  
+;;;(llmt/llm-query :meta "How many 'r's are there in 'raspberry'?")
+;;;(llmt/llm-query :meta "Describe a plan for counting the numer of 'r's in the word 'raspberry', then execute that plan.")
+
